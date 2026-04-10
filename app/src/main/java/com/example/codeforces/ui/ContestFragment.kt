@@ -19,6 +19,7 @@ import retrofit2.Response
 class ContestFragment : Fragment() {
 
     private var _binding: FragmentContestBinding? = null
+    private lateinit var emptyStateLayout: View
     private val binding get() = _binding!!
     private lateinit var adapter: ContestAdapter
     private val allContests = mutableListOf<Contest>()
@@ -36,6 +37,7 @@ class ContestFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         setupRecyclerView()
         fetchContestList()
+        emptyStateLayout = binding.emptyStateLayout
 
         binding.btnSort.setOnClickListener {
             showSortOptions()
@@ -59,6 +61,8 @@ class ContestFragment : Fragment() {
                     call: Call<ApiResponse<List<Contest>>>,
                     response: Response<ApiResponse<List<Contest>>>
                 ) {
+
+
                     // ✅ Step 2: Prevent crash if fragment not attached
                     if (!isAdded || _binding == null) return
 
@@ -68,16 +72,16 @@ class ContestFragment : Fragment() {
                     if (response.isSuccessful) {
                         val contests = response.body()?.result
 
-                        if (!contests.isNullOrEmpty()) {
-                            // ✅ Step 4: Update adapter safely
-                            allContests.clear()
-                            allContests.addAll(contests)
-                            adapter.submitList(contests)
+                        allContests.clear()
+                        allContests.addAll(contests ?: emptyList())
 
-                            // Show recycler view
-                            binding.recyclerViewContests.visibility = View.VISIBLE
+                        if (allContests.isEmpty()) {
+                            binding.recyclerViewContests.visibility = View.GONE
+                            emptyStateLayout.visibility = View.VISIBLE
                         } else {
-                            showError("No contests found")
+                            adapter.submitList(allContests)
+                            binding.recyclerViewContests.visibility = View.VISIBLE
+                            emptyStateLayout.visibility = View.GONE
                         }
                     } else {
                         showError("Failed to load contests (Code: ${response.code()})")
@@ -102,8 +106,8 @@ class ContestFragment : Fragment() {
     private fun showError(message: String) {
         Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
         binding.recyclerViewContests.visibility = View.GONE
+        emptyStateLayout.visibility = View.VISIBLE
     }
-
     private fun showSortOptions() {
         val options = arrayOf("All", "Upcoming", "Ongoing", "Finished")
 
@@ -129,6 +133,13 @@ class ContestFragment : Fragment() {
                     }
                 }
                 adapter.submitList(filtered)
+                if (filtered.isEmpty()) {
+                    binding.recyclerViewContests.visibility = View.GONE
+                    emptyStateLayout.visibility = View.VISIBLE
+                } else {
+                    binding.recyclerViewContests.visibility = View.VISIBLE
+                    emptyStateLayout.visibility = View.GONE
+                }
             }
             .show()
     }

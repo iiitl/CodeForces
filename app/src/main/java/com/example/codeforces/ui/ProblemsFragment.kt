@@ -1,4 +1,5 @@
 package com.example.codeforces.ui
+import com.google.android.material.chip.Chip
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -21,6 +22,28 @@ import retrofit2.Callback
 import retrofit2.Response
 
 class ProblemsFragment : Fragment() {
+    private fun setupChips() {
+        val tags = listOf(
+            "math", "greedy", "implementation", "brute force", "constructive algorithms",
+            "strings", "sortings", "number theory", "binary search", "games", "dp",
+            "two pointers", "data structures", "combinatorics", "geometry",
+            "ternary search", "*special", "bitmasks", "dfs and similar",
+            "graph matchings", "graphs"
+        )
+
+        for (tag in tags) {
+            val chip = Chip(requireContext()).apply {
+                text = tag
+                isCheckable = true
+
+
+                setOnCheckedChangeListener { _, _ ->
+                    applyFilters()
+                }
+            }
+            binding.chipGroupTags.addView(chip)
+        }
+    }
 
     private var _binding: FragmentProblemsBinding? = null
     private val binding get() = _binding!!
@@ -42,6 +65,7 @@ class ProblemsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+
         adapter = ProblemsAdapter(emptyList(), emptyList()) // initially empty
         binding.recyclerProblems.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerProblems.adapter = adapter
@@ -51,8 +75,11 @@ class ProblemsFragment : Fragment() {
             requireContext(),
             android.R.layout.simple_spinner_dropdown_item,
             sortOptions
+
+
         )
 
+        setupChips()
         fetchProblems()
 
         binding.btnApplyRatingFilter.setOnClickListener {
@@ -131,16 +158,18 @@ class ProblemsFragment : Fragment() {
     }
 
     private fun getSelectedTags(): List<String> {
-        val tagIds = listOf(
-            binding.cbMath, binding.cbGreedy, binding.cbImplementation, binding.cbBruteForce,
-            binding.cbConstructive, binding.cbStrings, binding.cbSortings, binding.cbNumberTheory,
-            binding.cbBinarySearch, binding.cbGames, binding.cbDP, binding.cbTwoPointers,
-            binding.cbDataStructures, binding.cbCombinatorics, binding.cbGeometry,
-            binding.cbTernarySearch, binding.cbSpecial, binding.cbBitmasks, binding.cbDFS,
-            binding.cbGraphMatchings, binding.cbGraphs
-        )
+        val selectedTags = mutableListOf<String>()
 
-        return tagIds.filter { it.isChecked }.map { it.text.toString() }
+        val checkedChipIds = binding.chipGroupTags.checkedChipIds
+
+        for (id in checkedChipIds) {
+
+            val chip = binding.chipGroupTags.findViewById<Chip>(id)
+            if (chip != null) {
+                selectedTags.add(chip.text.toString())
+            }
+        }
+        return selectedTags
     }
 
     private fun sortProblems() {

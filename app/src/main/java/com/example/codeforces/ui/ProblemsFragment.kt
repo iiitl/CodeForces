@@ -1,5 +1,6 @@
 package com.example.codeforces.ui
 import com.google.android.material.chip.Chip
+import androidx.core.view.children
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -10,6 +11,7 @@ import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.codeforces.R
 import com.example.codeforces.adapter.ProblemsAdapter
 import com.example.codeforces.api.RetrofitInstance
 import com.example.codeforces.databinding.FragmentProblemsBinding
@@ -23,13 +25,7 @@ import retrofit2.Response
 
 class ProblemsFragment : Fragment() {
     private fun setupChips() {
-        val tags = listOf(
-            "math", "greedy", "implementation", "brute force", "constructive algorithms",
-            "strings", "sortings", "number theory", "binary search", "games", "dp",
-            "two pointers", "data structures", "combinatorics", "geometry",
-            "ternary search", "*special", "bitmasks", "dfs and similar",
-            "graph matchings", "graphs"
-        )
+        val tags = resources.getStringArray(R.array.problem_tags)
 
         for (tag in tags) {
             val chip = Chip(requireContext()).apply {
@@ -158,20 +154,12 @@ class ProblemsFragment : Fragment() {
     }
 
     private fun getSelectedTags(): List<String> {
-        val selectedTags = mutableListOf<String>()
-
-        val checkedChipIds = binding.chipGroupTags.checkedChipIds
-
-        for (id in checkedChipIds) {
-
-            val chip = binding.chipGroupTags.findViewById<Chip>(id)
-            if (chip != null) {
-                selectedTags.add(chip.text.toString())
-            }
-        }
-        return selectedTags
+        return binding.chipGroupTags.children
+            .filterIsInstance<Chip>()
+            .filter { it.isChecked }
+            .map { it.text.toString() }
+            .toList()
     }
-
     private fun sortProblems() {
         filteredProblems = when (binding.spinnerSortTime.selectedItem.toString()) {
             "Newest First" -> filteredProblems.sortedByDescending { it.contestId }

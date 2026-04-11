@@ -5,6 +5,9 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.view.animation.OvershootInterpolator
+import android.view.KeyEvent
+import android.widget.TextView
+import android.view.inputmethod.EditorInfo
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -16,6 +19,8 @@ import com.example.codeforces.databinding.ActivityEnterUsernameBinding
 import com.example.codeforces.MainViewModel
 import com.example.codeforces.models.ApiResponse
 import com.example.codeforces.models.User
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 
 class EnterUsernameActivity : AppCompatActivity() {
 
@@ -69,6 +74,15 @@ class EnterUsernameActivity : AppCompatActivity() {
         binding = ActivityEnterUsernameBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        binding.etUsername.setOnEditorActionListener { _, actionId, event ->
+            if ((event != null && (event.getKeyCode() == KeyEvent.KEYCODE_ENTER)) || (actionId == EditorInfo.IME_ACTION_DONE)){
+                binding.btnSubmit.performClick()
+                true
+            }else{
+                false
+            }
+        }
+
         binding.btnSubmit.setOnClickListener {
             val handle = binding.etUsername.text.toString().trim()
             if (handle.isEmpty()) {
@@ -91,23 +105,20 @@ class EnterUsernameActivity : AppCompatActivity() {
     }
 
     private fun isValidUser(handle: String, onResult: (Boolean) -> Unit) {
-        RetrofitInstance.api.getUserInfo(handle)
-            .enqueue(object : retrofit2.Callback<ApiResponse<List<User>>> {
-                override fun onResponse(
-                    call: retrofit2.Call<ApiResponse<List<User>>>,
-                    response: retrofit2.Response<ApiResponse<List<User>>>
-                ) {
-                    val body = response.body()
-                    val isValid = response.isSuccessful && body?.status == "OK" && !body.result.isNullOrEmpty()
-                    onResult(isValid)
-                }
+        lifecycleScope.launch {
 
-                override fun onFailure(
-                    call: retrofit2.Call<ApiResponse<List<User>>>,
-                    t: Throwable
-                ) {
-                    onResult(false)
-                }
-            })
+            try {
+                val response = RetrofitInstance.api.getUserInfo(handle)
+
+                val isValid = response.isSuccessful &&
+                        response.body()?.status == "OK" &&
+                        !response.body()?.result.isNullOrEmpty()
+
+                onResult(isValid)
+
+            } catch (e: Exception) {
+                onResult(false)
+            }
+        }
     }
 }

@@ -12,6 +12,7 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.example.codeforces.ContestReminderReceiver
 import com.example.codeforces.databinding.ItemContestBinding
 import com.example.codeforces.models.Contest
@@ -75,15 +76,40 @@ class ContestAdapter : RecyclerView.Adapter<ContestAdapter.ViewHolder>() {
                 customTabsIntent.launchUrl(context, Uri.parse(url))
             }
             btnSetReminder.setOnClickListener {
-                scheduleContestReminder(root.context, contest)
+                showReminderDialog(root.context, contest)
             }
 
 
 
         }
     }
+
+    fun showReminderDialog(context: Context, contest: Contest) {
+
+        val options = arrayOf(
+            "5 Minutes Before",
+            "15 Minutes Before",
+            "1 Hour Before",
+            "1 Day Before"
+        )
+
+        val offsets = arrayOf(
+            5 * 60 * 1000L,
+            15 * 60 * 1000L,
+            60 * 60 * 1000L,
+            24 * 60 * 60 * 1000L
+        )
+
+        MaterialAlertDialogBuilder(context)
+            .setTitle("Select Reminder Time")
+            .setItems(options) { _, which ->
+                val selectedOffset = offsets[which]
+                scheduleContestReminder(context, contest, selectedOffset)
+            }
+            .show()
+    }
     @SuppressLint("ServiceCast")
-    fun scheduleContestReminder(context: Context, contest: Contest) {
+    fun scheduleContestReminder(context: Context, contest: Contest, offset: Long) {
         val intent = Intent(context, ContestReminderReceiver::class.java).apply {
             putExtra("contest_name", contest.name)
             putExtra("contest_url", "https://codeforces.com/contest/${contest.id}")
@@ -98,7 +124,7 @@ class ContestAdapter : RecyclerView.Adapter<ContestAdapter.ViewHolder>() {
 
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
 
-        val triggerAt = contest.startTimeSeconds?.times(1000)?.minus(10 * 60 * 1000)
+        val triggerAt = contest.startTimeSeconds?.times(1000)?.minus(offset)
         if (triggerAt != null) {
             if (triggerAt > System.currentTimeMillis()) {
                 alarmManager.setExact(AlarmManager.RTC_WAKEUP, triggerAt, pendingIntent)

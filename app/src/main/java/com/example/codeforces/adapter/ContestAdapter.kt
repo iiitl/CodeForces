@@ -10,6 +10,10 @@ import android.os.CountDownTimer
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.Toast
+import android.widget.EditText
+import android.widget.Spinner
+import android.widget.ArrayAdapter
+import android.widget.LinearLayout
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -86,28 +90,56 @@ class ContestAdapter : RecyclerView.Adapter<ContestAdapter.ViewHolder>() {
 
     fun showReminderDialog(context: Context, contest: Contest) {
 
-        val options = arrayOf(
-            "5 Minutes Before",
-            "15 Minutes Before",
-            "1 Hour Before",
-            "1 Day Before"
+        val layout = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(50, 40, 50, 10)
+        }
+
+        val input = EditText(context).apply {
+            hint = "Enter reminder time"
+            inputType = android.text.InputType.TYPE_CLASS_NUMBER
+        }
+
+        val spinner = Spinner(context)
+        val units = arrayOf("Minutes", "Hours", "Days")
+
+        spinner.adapter = ArrayAdapter(
+            context,
+            android.R.layout.simple_spinner_dropdown_item,
+            units
         )
 
-        val offsets = arrayOf(
-            5 * 60 * 1000L,
-            15 * 60 * 1000L,
-            60 * 60 * 1000L,
-            24 * 60 * 60 * 1000L
-        )
+        layout.addView(input)
+        layout.addView(spinner)
 
         MaterialAlertDialogBuilder(context)
-            .setTitle("Select Reminder Time")
-            .setItems(options) { _, which ->
-                val selectedOffset = offsets[which]
-                scheduleContestReminder(context, contest, selectedOffset)
+            .setTitle("Set Custom Reminder")
+            .setView(layout)
+            .setPositiveButton("Set") { _, _ ->
+
+                val value = input.text.toString().toLongOrNull()
+
+                if (value == null || value <= 0) {
+                    android.widget.Toast.makeText(context, "Invalid input", android.widget.Toast.LENGTH_SHORT).show()
+                    return@setPositiveButton
+                }
+
+                val selectedUnit = spinner.selectedItem.toString()
+
+                val offset = when (selectedUnit) {
+                    "Minutes" -> value * 60 * 1000
+                    "Hours" -> value * 60 * 60 * 1000
+                    "Days" -> value * 24 * 60 * 60 * 1000
+                    else -> 0L
+                }
+
+                scheduleContestReminder(context, contest, offset)
             }
+            .setNegativeButton("Cancel", null)
             .show()
     }
+
+
     @SuppressLint("ServiceCast")
     fun scheduleContestReminder(context: Context, contest: Contest, offset: Long) {
         val intent = Intent(context, ContestReminderReceiver::class.java).apply {

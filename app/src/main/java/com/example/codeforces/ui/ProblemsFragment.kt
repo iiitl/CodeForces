@@ -57,6 +57,10 @@ class ProblemsFragment : Fragment() {
 
         fetchProblems()
 
+        binding.swipeRefreshLayout.setOnRefreshListener {
+            fetchProblems()
+        }
+
         binding.btnApplyRatingFilter.setOnClickListener {
             applyFilters()
         }
@@ -88,6 +92,8 @@ class ProblemsFragment : Fragment() {
                 if (!isAdded || _binding == null) return@launch
 
                 binding.progressBarContests.visibility = View.GONE
+
+                binding.swipeRefreshLayout.isRefreshing = false
 
                 if (response.isSuccessful && response.body()?.result != null) {
 

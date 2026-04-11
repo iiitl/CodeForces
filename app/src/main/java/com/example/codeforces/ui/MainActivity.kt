@@ -14,39 +14,29 @@ import android.Manifest
 import android.util.Log
 import android.widget.Toast
 
+import androidx.navigation.ui.setupWithNavController
+
 class MainActivity : AppCompatActivity() {
+
     private lateinit var binding: ActivityMainBinding
-    private val NOTIFICATION_PERMISSION_CODE = 1001
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        val handle = intent.getStringExtra("HANDLE")
+        val navHostFragment = supportFragmentManager
+            .findFragmentById(R.id.nav_host_fragment) as androidx.navigation.fragment.NavHostFragment
 
-        val profileFragment = ProfileFragment().apply {
-            arguments = Bundle().apply {
-                putString("HANDLE", handle)
-            }
-        }
-        val contestFragment = ContestFragment()
-        val problemsFragment = ProblemsFragment()
+        val navController = navHostFragment.navController
+        binding.bottomNavigation.setupWithNavController(navController)
 
-        setCurrentFragment(profileFragment)
 
-        binding.bottomNavigation.setOnNavigationItemSelectedListener {
-            when (it.itemId) {
-                R.id.nav_profile -> setCurrentFragment(profileFragment)
-                R.id.nav_contest -> setCurrentFragment(contestFragment)
-                R.id.nav_problem -> setCurrentFragment(problemsFragment)
-            }
-            true
-        }
-        Log.d("PERMISSION", "Checking notification permission...")
         askNotificationPermission()
     }
+
     private fun askNotificationPermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val permission = Manifest.permission.POST_NOTIFICATIONS
@@ -60,10 +50,5 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun setCurrentFragment(fragment: Fragment) {
-        supportFragmentManager.beginTransaction().apply {
-            replace(R.id.fragment_container, fragment)
-            commit()
-        }
-    }
+
 }

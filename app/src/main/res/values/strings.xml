@@ -25,5 +25,9 @@
         <item>graph matchings</item>
         <item>graphs</item>
     </string-array>
+    <string name="cd_user_avatar">Profile Photo</string>
+    <string name="Kishan_Garhwal">Kishan Garhwal</string>
+    <string name="ID">Kishan_455</string>
+    <string name="Title">Pupil</string>
+    <string name="Rating">3000</string>
 </resources>
-

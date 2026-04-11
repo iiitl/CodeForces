@@ -50,7 +50,8 @@ class ContestFragment : Fragment() {
 
     private fun fetchContestList() {
         // ✅ Step 1: Show loader, hide list
-        binding.progressBarContests.visibility = View.VISIBLE
+        binding.shimmerContests.startShimmer()
+        binding.shimmerContests.visibility = View.VISIBLE
         binding.recyclerViewContests.visibility = View.GONE
 
         try {
@@ -63,7 +64,8 @@ class ContestFragment : Fragment() {
                     if (!isAdded || _binding == null) return
 
                     // ✅ Step 3: Hide loader after response
-                    binding.progressBarContests.visibility = View.GONE
+                    binding.shimmerContests.stopShimmer()
+                    binding.shimmerContests.visibility = View.GONE
 
                     if (response.isSuccessful) {
                         val contests = response.body()?.result
@@ -86,14 +88,16 @@ class ContestFragment : Fragment() {
 
                 override fun onFailure(call: Call<ApiResponse<List<Contest>>>, t: Throwable) {
                     if (!isAdded || _binding == null) return
-                    binding.progressBarContests.visibility = View.GONE
+                    binding.shimmerContests.stopShimmer()
+                    binding.shimmerContests.visibility = View.GONE
                     showError("Network Error: ${t.message}")
                 }
             })
         } catch (e: Exception) {
             e.printStackTrace()
             if (isAdded && _binding != null) {
-                binding.progressBarContests.visibility = View.GONE
+                binding.shimmerContests.stopShimmer()
+                binding.shimmerContests.visibility = View.GONE
                 showError("Unexpected Error: ${e.message}")
             }
         }

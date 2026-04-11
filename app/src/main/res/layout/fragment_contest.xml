@@ -13,12 +13,24 @@
         android:layout_height="match_parent"
         android:clipToPadding="false" />
 
-    <ProgressBar
-        android:id="@+id/progressBarContests"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:visibility="gone"/>
+    <com.facebook.shimmer.ShimmerFrameLayout
+        android:id="@+id/shimmerContests"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="visible"
+        app:shimmer_duration="1200">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <include layout="@layout/item_contest_skeleton" />
+            <include layout="@layout/item_contest_skeleton" />
+            <include layout="@layout/item_contest_skeleton" />
+            <include layout="@layout/item_contest_skeleton" />
+        </LinearLayout>
+
+    </com.facebook.shimmer.ShimmerFrameLayout>
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnSort"

@@ -27,7 +27,7 @@ class ProblemsFragment : Fragment() {
 
     private lateinit var adapter: ProblemsAdapter
     private var allProblems: List<Problem> = emptyList()
-    private var filteredProblems: List<Problem> = emptyList()
+//    private var filteredProblems: List<Problem> = emptyList()
     private var allStatistics: List<ProblemStatistics> = emptyList()
 
     override fun onCreateView(
@@ -66,7 +66,7 @@ class ProblemsFragment : Fragment() {
                 position: Int,
                 id: Long
             ) {
-                sortProblems()
+                applyFilters()
             }
             override fun onNothingSelected(parent: AdapterView<*>) {}
         }
@@ -95,10 +95,7 @@ class ProblemsFragment : Fragment() {
                     val result = response.body()!!.result
                     allProblems = result.problems
                     allStatistics = result.problemStatistics
-                    filteredProblems = allProblems
-
-                    adapter = ProblemsAdapter(filteredProblems, allStatistics)
-                    binding.recyclerProblems.adapter = adapter
+                    applyFilters()
                 } else {
                     Toast.makeText(requireContext(), "Failed to load problems", Toast.LENGTH_SHORT).show()
                 }
@@ -116,18 +113,29 @@ class ProblemsFragment : Fragment() {
 
 
     private fun applyFilters() {
+        if(allProblems.isEmpty()) return
         val minRating = binding.editMinRating.text.toString().toIntOrNull() ?: Int.MIN_VALUE
         val maxRating = binding.editMaxRating.text.toString().toIntOrNull() ?: Int.MAX_VALUE
         val selectedTags = getSelectedTags()
 
-        filteredProblems = allProblems.filter { problem ->
+        val filtered = allProblems.filter { problem ->
             val ratingMatch = (problem.rating ?: 0) in minRating..maxRating
             val tagMatch =
                 if (selectedTags.isEmpty()) true else problem.tags.any { it in selectedTags }
             ratingMatch && tagMatch
         }
 
-        sortProblems()
+        sortAndDisplay(filtered)
+    }
+
+    private fun sortAndDisplay(listToSort: List<Problem>) {
+        val sortedList = when (binding.spinnerSortTime.selectedItem.toString()) {
+            "Newest First" -> listToSort.sortedByDescending { it.contestId }
+            "Oldest First" -> listToSort.sortedBy { it.contestId }
+            else -> listToSort
+        }
+        adapter.updateList(sortedList, allStatistics)
+        binding.recyclerProblems.scrollToPosition(0)
     }
 
     private fun getSelectedTags(): List<String> {
@@ -143,15 +151,6 @@ class ProblemsFragment : Fragment() {
         return tagIds.filter { it.isChecked }.map { it.text.toString() }
     }
 
-    private fun sortProblems() {
-        filteredProblems = when (binding.spinnerSortTime.selectedItem.toString()) {
-            "Newest First" -> filteredProblems.sortedByDescending { it.contestId }
-            "Oldest First" -> filteredProblems.sortedBy { it.contestId }
-            else -> filteredProblems
-        }
-
-        adapter.updateList(filteredProblems,allStatistics)
-    }
 
     override fun onDestroyView() {
         super.onDestroyView()

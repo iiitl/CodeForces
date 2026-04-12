@@ -3,47 +3,133 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
+    android:background="@drawable/original_bg"
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:gravity="center"
     android:padding="20dp"
-    tools:context=".ui.EnterUsernameActivity">
-    
-    <com.google.android.material.textfield.TextInputLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Enter Codeforces Username"
-        app:boxBackgroundMode="outline"
-        app:boxStrokeColor="@color/black"
-        app:boxCornerRadiusBottomEnd="15dp"
-        app:boxCornerRadiusBottomStart="15dp"
-        app:boxCornerRadiusTopEnd="15dp"
-        android:elevation="10dp"
-        app:boxCornerRadiusTopStart="15dp">
+    tools:context=".ui.EnterUsernameActivity"
+    tools:ignore="NamespaceTypo">
 
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/et_username"
-            android:layout_width="match_parent"
+    <TextView
+        android:text="CodeForces"
+        android:textSize="64dp"
+        android:textColor="#ffffff"
+        android:textStyle="bold|italic"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+
+    <TextView
+        android:text="Perseverance &amp; Growth"
+        android:textSize="18sp"
+        android:textColor="#ffffff"
+        android:layout_marginBottom="20dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textStyle="bold|italic"
+        android:paddingBottom="85dp"/>
+
+    <LinearLayout
+        android:layout_width="352dp"
+        android:layout_height="356dp"
+        android:background="@drawable/sub_transparent_bg"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:text="Welcome Back!"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            android:textStyle="italic" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sign in to continue!"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="italic" />
+
+        <EditText
+            android:id="@+id/et_username"
+            android:layout_width="310dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="30dp"
+            android:background="#BFFFFFFF"
+            android:drawablePadding="10dp"
+            android:hint="USERNAME"
+            android:imeOptions="actionDone"
             android:inputType="text"
             android:maxLines="1"
-            android:imeOptions="actionDone"
-            />
+            android:padding="12dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#000000" />
 
-    </com.google.android.material.textfield.TextInputLayout>
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_submit"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Submit"
-        android:layout_marginTop="50dp"
-        android:backgroundTint="#425e9c"
-        app:strokeColor="@color/black"
-        app:strokeWidth="1dp"
-        android:textSize="16sp"
-        android:elevation="10dp"
-        app:cornerRadius="10dp"/>
+        <CheckBox
+            android:id="@+id/checkBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="24dp"
+            android:buttonTint="@color/white"
+            android:paddingLeft="10dp"
+            android:text="Remember Me"
+            android:textColor="@color/white"
+            android:textSize="15sp" />
+
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp">
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_submit"
+                android:layout_width="185dp"
+                android:layout_height="50dp"
+                app:backgroundTint="#C200FFBC"
+                android:text="Submit"
+                android:textColor="#000000"
+                android:textSize="20sp"
+                android:textStyle="bold|italic"
+                app:cornerRadius="10dp" />
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:layout_width="290dp"
+            android:layout_height="45dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="27dp"
+                android:text="Do not have an Account"
+                android:textColor="#CCCCCC"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/moveToSignUp"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginLeft="11dp"
+                android:backgroundTint="@color/white"
+                android:text="Sign-up"
+                android:textAlignment="center"
+                android:textColor="#622CFD"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+
+    </LinearLayout>
+
 
 </LinearLayout>

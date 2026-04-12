@@ -1,7 +1,19 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
     <style name="Base.Theme.CodeForces" parent="Theme.Material3.DayNight.NoActionBar">
-           </style>
+
+        <!-- Primary colors-->
+        <item name="colorPrimary">#6750A4</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+
+        <!-- Secondary colros -->
+        <item name="colorSecondary">#D0BCFF</item>
+        <item name="colorOnSecondary">#000000</item>
+
+        <!-- Surface Colrs-->
+        <item name="android:colorBackground">?attr/colorSurface</item>
+
+    </style>
 
 
     <style name="Theme.App.Starting" parent="Theme.SplashScreen">

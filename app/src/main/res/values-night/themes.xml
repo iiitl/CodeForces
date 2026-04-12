@@ -1,4 +1,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Base.Theme.CodeForces" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Dark mode colors -->
+        <item name="colorPrimary">#D0BCFF</item>
+        <item name="colorOnPrimary">#000000</item>
     </style>
+
 </resources>

@@ -6,6 +6,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.codeforces.api.RetrofitInstance
@@ -23,6 +25,8 @@ class ContestFragment : Fragment() {
     private lateinit var adapter: ContestAdapter
     private val allContests = mutableListOf<Contest>()
 
+
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -30,10 +34,13 @@ class ContestFragment : Fragment() {
     ): View {
         _binding = FragmentContestBinding.inflate(inflater, container, false)
         return binding.root
+
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        binding.recyclerViewContests.setHasFixedSize(true)
+
         setupRecyclerView()
         fetchContestList()
 
@@ -41,6 +48,7 @@ class ContestFragment : Fragment() {
             showSortOptions()
         }
     }
+
 
     private fun setupRecyclerView() {
         adapter = ContestAdapter()

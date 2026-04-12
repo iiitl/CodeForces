@@ -1,119 +1,184 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:fitsSystemWindows="true"
     android:id="@+id/line1"
-    android:padding="8dp">
+    android:background="@color/problems_bg"
+    android:padding="12dp">
 
-    <!-- Rating Filter Row -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="2dp"
+        app:strokeWidth="0dp"
+        android:layout_marginBottom="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔍  Filter by Rating"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/filter_label_color"
+                android:fontFamily="sans-serif-medium"
+                android:layout_marginBottom="12dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusBottomEnd="12dp"
+                    app:boxStrokeColor="@color/profile_gradient_start"
+                    android:hint="Min Rating">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editMinRating"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:textSize="14sp"
+                        android:fontFamily="sans-serif" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusBottomEnd="12dp"
+                    app:boxStrokeColor="@color/profile_gradient_start"
+                    android:hint="Max Rating">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editMaxRating"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:textSize="14sp"
+                        android:fontFamily="sans-serif" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <Button
+                    android:id="@+id/btnApplyRatingFilter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:minWidth="80dp"
+                    android:text="Apply"
+                    android:textColor="@color/apply_btn_text"
+                    android:textStyle="bold"
+                    android:textSize="13sp"
+                    android:background="@drawable/bg_apply_button"
+                    android:textAllCaps="false"
+                    android:fontFamily="sans-serif-medium"
+                    android:paddingHorizontal="16dp" />
+
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:paddingVertical="4dp"
+        android:layout_marginBottom="8dp"
+        android:clipToPadding="false">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupTags"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:singleLine="true" />
+
+    </HorizontalScrollView>
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:layout_marginBottom="8dp">
+        android:background="@drawable/bg_sort_section"
+        android:padding="12dp"
+        android:layout_marginBottom="12dp">
 
-        <EditText
-            android:id="@+id/editMinRating"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="wrap_content"
-            android:hint="Min Rating"
-            android:inputType="number"/>
-
-        <EditText
-            android:id="@+id/editMaxRating"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="wrap_content"
-            android:hint="Max Rating"
-            android:inputType="number"/>
-
-        <Button
-            android:id="@+id/btnApplyRatingFilter"
+        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Apply"/>
-    </LinearLayout>
+            android:text="⬆️"
+            android:textSize="16sp"
+            android:layout_marginEnd="8dp" />
 
-    <!-- Tags Section -->
-    <HorizontalScrollView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingBottom="8dp">
-
-        <LinearLayout
-            android:id="@+id/tagContainer"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
-            <!-- your checkboxes here (unchanged) -->
-            <CheckBox android:id="@+id/cbMath" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="math"/>
-            <CheckBox android:id="@+id/cbGreedy" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="greedy"/>
-            <CheckBox android:id="@+id/cbImplementation" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="implementation"/>
-            <CheckBox android:id="@+id/cbBruteForce" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="brute force"/>
-            <CheckBox android:id="@+id/cbConstructive" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="constructive algorithms"/>
-            <CheckBox android:id="@+id/cbStrings" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="strings"/>
-            <CheckBox android:id="@+id/cbSortings" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="sortings"/>
-            <CheckBox android:id="@+id/cbNumberTheory" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="number theory"/>
-            <CheckBox android:id="@+id/cbBinarySearch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="binary search"/>
-            <CheckBox android:id="@+id/cbGames" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="games"/>
-            <CheckBox android:id="@+id/cbDP" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="dp"/>
-            <CheckBox android:id="@+id/cbTwoPointers" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="two pointers"/>
-            <CheckBox android:id="@+id/cbDataStructures" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="data structures"/>
-            <CheckBox android:id="@+id/cbCombinatorics" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="combinatorics"/>
-            <CheckBox android:id="@+id/cbGeometry" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="geometry"/>
-            <CheckBox android:id="@+id/cbTernarySearch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ternary search"/>
-            <CheckBox android:id="@+id/cbSpecial" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="*special"/>
-            <CheckBox android:id="@+id/cbBitmasks" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="bitmasks"/>
-            <CheckBox android:id="@+id/cbDFS" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="dfs and similar"/>
-            <CheckBox android:id="@+id/cbGraphMatchings" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="graph matchings"/>
-            <CheckBox android:id="@+id/cbGraphs" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="graphs"/>
-        </LinearLayout>
-    </HorizontalScrollView>
-
-    <!-- Sort Spinner -->
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:orientation="horizontal">
         <TextView
             android:id="@+id/tvSortTimeTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Sort by Upload Time:"
             android:textStyle="bold"
-            android:textSize="14sp"
-            android:layout_marginBottom="4dp"/>
+            android:textSize="13sp"
+            android:textColor="@color/sort_label_color"
+            android:fontFamily="sans-serif-medium"
+            android:layout_marginEnd="8dp" />
+
         <Spinner
             android:id="@+id/spinnerSortTime"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="8dp"/>
+            android:layout_gravity="center_horizontal" />
     </LinearLayout>
 
-    <!-- RecyclerView + ProgressBar in FrameLayout -->
-    <FrameLayout
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefreshLayout"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerProblems"
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:visibility="gone"/>
+            android:layout_height="match_parent">
 
-        <ProgressBar
-            android:id="@+id/progressBarContests"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
-            android:layout_gravity="center"
-            android:visibility="gone"/>
-    </FrameLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerProblems"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingBottom="8dp"
+                android:visibility="gone" />
+
+            <ProgressBar
+                android:id="@+id/progressBarContests"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_gravity="center"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
 </LinearLayout>

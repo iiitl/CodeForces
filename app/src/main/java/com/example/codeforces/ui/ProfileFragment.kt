@@ -18,6 +18,7 @@ import com.example.codeforces.api.RetrofitInstance.api
 import com.example.codeforces.databinding.FragmentProfileBinding
 import com.example.codeforces.models.ApiResponse
 import com.example.codeforces.models.User
+import com.example.codeforces.utils.RankUtils
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -47,7 +48,8 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             requireActivity().finish()
         }
 
-        handle = arguments?.getString("HANDLE")
+        val prefs = requireActivity().getSharedPreferences("CodeforcesPrefs", AppCompatActivity.MODE_PRIVATE)
+        handle = prefs.getString("HANDLE", null)
         Log.d("ProfileFragment", "Handle: $handle")
         if (handle != null) {
             fetchProfileData(handle!!)
@@ -70,44 +72,43 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         binding.progressBarProfile.visibility = View.VISIBLE
         binding.recyclerProblems.visibility = View.GONE
 
-        val call = RetrofitInstance.api.getUserInfo(handle)
-        call.enqueue(object : Callback<ApiResponse<List<User>>> {
-            override fun onResponse(
-                call: Call<ApiResponse<List<User>>>,
-                response: Response<ApiResponse<List<User>>>
+        lifecycleScope.launch {
 
-            ) {
+            try {
+                val response = RetrofitInstance.api.getUserInfo(handle)
 
-                if (!isAdded || _binding == null) return
-
+                if (!isAdded || _binding == null) return@launch
 
                 binding.progressBarProfile.visibility = View.GONE
+
                 if (response.isSuccessful && response.body()?.status == "OK") {
+
                     val user = response.body()?.result?.firstOrNull()
+
                     if (user != null) {
                         currentUser = user
                         binding.recyclerProblems.visibility = View.VISIBLE
                         updateUI(user)
-                    }
-                    else {
+                    } else {
                         Toast.makeText(requireContext(), "User not found", Toast.LENGTH_SHORT).show()
                     }
+
                 } else {
                     Toast.makeText(requireContext(), "Failed to load profile", Toast.LENGTH_SHORT).show()
                 }
-            }
 
-            override fun onFailure(call: Call<ApiResponse<List<User>>>, t: Throwable) {
-                if (!isAdded || _binding == null) return
+            } catch (e: Exception) {
+
+                if (!isAdded || _binding == null) return@launch
+
                 binding.progressBarProfile.visibility = View.GONE
-
-                Toast.makeText(requireContext(), "Error: ${t.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
             }
-        })
+        }
     }
 
     private fun updateUI(user: User) {
-        val (rankTitle, color) = getRankAndColor(user.rating)
+        val (rankTitle, color) = RankUtils.getRankAndColor(requireContext(), user.rating)
         binding.tvRank.text = rankTitle
         binding.tvRank.setTextColor(color)
         with(binding) {
@@ -168,24 +169,6 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
-    }
-
-    private fun getRankAndColor(rating: Int?): Pair<String, Int> {
-        val r = rating ?: 0
-        val context = requireContext()
-
-        return when {
-            r < 1200 -> "Newbie" to context.getColor(R.color.newbie)
-            r < 1400 -> "Pupil" to context.getColor(R.color.pupil)
-            r < 1600 -> "Specialist" to context.getColor(R.color.specialist)
-            r < 1900 -> "Expert" to context.getColor(R.color.expert)
-            r < 2100 -> "Candidate Master" to context.getColor(R.color.candidate_master)
-            r < 2300 -> "Master" to context.getColor(R.color.master)
-            r < 2400 -> "International Master" to context.getColor(R.color.international_master)
-            r < 2600 -> "Grandmaster" to context.getColor(R.color.grandmaster)
-            r < 3000 -> "International Grandmaster" to context.getColor(R.color.international_grandmaster)
-            else -> "Legendary Grandmaster" to context.getColor(R.color.legendary_grandmaster)
-        }
     }
 
 

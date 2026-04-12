@@ -23,6 +23,7 @@ import com.example.codeforces.widget.ProfileWidget
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 
+
 class EnterUsernameActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityEnterUsernameBinding
